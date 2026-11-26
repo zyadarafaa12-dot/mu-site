@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى نوري 🫀💗</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body {
+            background: radial-gradient(circle at center, #2b0912 0%, #0d0205 100%);
+            color: #fff; min-height: 100vh; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; overflow-x: hidden; position: relative;
+        }
+        #heart-screen {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; cursor: pointer; transition: opacity 0.8s ease, transform 0.8s ease; z-index: 10;
+        }
+        .heart-container {
+            position: relative; width: 230px; height: 230px; display: flex; align-items: center;
+            justify-content: center; animation: heartbeat 1.2s infinite;
+            filter: drop-shadow(0 0 25px rgba(220, 20, 60, 0.7)); transition: filter 0.3s ease;
+        }
+        .heart-container:hover { filter: drop-shadow(0 0 45px rgba(255, 40, 80, 1)); }
+        @keyframes heartbeat {
+            0% { transform: scale(1); } 14% { transform: scale(1.15); }
+            28% { transform: scale(1); } 42% { transform: scale(1.18); }
+            70%, 100% { transform: scale(1); }
+        }
+        .hint-text {
+            margin-top: 25px; font-size: 1.25rem; color: #ffb3c1; letter-spacing: 0.5px;
+            animation: pulseText 2s infinite; font-weight: 600;
+        }
+        @keyframes pulseText { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        #content-screen {
+            display: none; opacity: 0; max-width: 780px; width: 92%; margin: 40px auto;
+            padding: 35px 25px; background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 182, 193, 0.25); border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6); text-align: center; z-index: 10;
+            transform: translateY(30px); transition: opacity 1s ease, transform 1s ease;
+        }
+        #content-screen.visible { opacity: 1; transform: translateY(0); }
+        .message-title {
+            font-size: 2rem; color: #ff4d6d; margin-bottom: 25px;
+            text-shadow: 0 2px 12px rgba(255, 77, 109, 0.5);
+        }
+        .message-body { font-size: 1.15rem; line-height: 2.1; color: #fff0f3; margin-bottom: 35px; text-align: center; }
+        .message-body p { margin-bottom: 18px; }
+        .signature {
+            margin-top: 25px; font-size: 1.3rem; font-weight: 700; color: #ff758f;
+            text-shadow: 0 0 10px rgba(255, 117, 143, 0.3);
+        }
+        .photo-section {
+            margin-top: 35px; padding-top: 25px; border-top: 1px solid rgba(255, 182, 193, 0.2);
+            display: flex; flex-direction: column; align-items: center;
+        }
+        .photo-frame {
+            padding: 10px; background: linear-gradient(145deg, rgba(255, 77, 109, 0.25), rgba(255, 255, 255, 0.05));
+            border-radius: 22px; border: 1px solid rgba(255, 117, 143, 0.4);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); max-width: 100%; overflow: hidden;
+        }
+        .photo-frame img {
+            max-width: 100%; max-height: 500px; border-radius: 16px; display: block;
+            object-fit: cover; margin: 0 auto;
+        }
+        .upload-btn {
+            margin-top: 12px; background: rgba(255, 77, 109, 0.2); color: #ffb3c1;
+            border: 1px dashed #ff4d6d; padding: 6px 15px; border-radius: 12px;
+            font-size: 0.85rem; cursor: pointer; transition: 0.3s;
+        }
+        .upload-btn:hover { background: rgba(255, 77, 109, 0.4); color: #fff; }
+        .particle {
+            position: fixed; bottom: -20px; color: rgba(255, 77, 109, 0.6);
+            pointer-events: none; animation: floatUp linear forwards; z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.85; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div id="heart-screen" onclick="openHeart()">
+        <div class="heart-container">
+            <svg viewBox="0 0 200 200" width="210" height="210" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="heartGrad" cx="40%" cy="40%" r="60%">
+                        <stop offset="0%" stop-color="#ff3355"/>
+                        <stop offset="50%" stop-color="#b3001b"/>
+                        <stop offset="100%" stop-color="#59000d"/>
+                    </radialGradient>
+                    <linearGradient id="veinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#3b5998"/>
+                        <stop offset="100%" stop-color="#192f6a"/>
+                    </linearGradient>
+                </defs>
+                <path d="M85,55 C85,25 115,20 120,45 L125,65 L105,70 Z" fill="#990017"/>
+                <path d="M92,40 L92,22 M103,38 L103,18 M113,42 L116,25" stroke="#b3001b" stroke-width="6" stroke-linecap="round"/>
+                <path d="M68,65 L68,30 L82,30 L82,65 Z" fill="url(#veinGrad)"/>
+                <path d="M70,60 C40,65 35,110 55,140 C75,170 105,185 115,185 C135,185 160,150 155,110 C150,75 130,60 110,60 C95,60 85,62 70,60 Z" fill="url(#heartGrad)"/>
+                <path d="M95,70 Q105,110 90,150 M102,95 Q125,115 135,140 M98,115 Q75,130 65,145" stroke="#ff8095" stroke-width="2.5" fill="none" opacity="0.65" stroke-linecap="round"/>
+                <path d="M82,68 Q75,105 80,145" stroke="#4a69bd" stroke-width="2" fill="none" opacity="0.55" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <div class="hint-text">اضغطي على القلب لفتحه... 🫀</div>
+    </div>
+
+    <div id="content-screen">
+        <h1 class="message-title">إلى نوري وكل حياتي 💗</h1>
+        <div class="message-body">
+            <p>انتي م عارفه ينور انا قد اي بحبك وبحب كل تفاصيلك اتا بحاوب اعبر عن مشاعري لك بس م عارف انتي بقيتي كل حياتي وكل عمري وبتمني نكون مع بعض دايما 🥹🫀 انا اللي بعمله ده ما هو الا جزء صغير من اللي جوايا انا بتمنالك الخير ف كل خطوه و عاوزك تكوني احسن حد فالدنيا دي كوولها 💗💗 انتي كل حياتي بجد وبحب فيكي كل تفاصيلك الصغيرة قبل الكبيرة بحب اشوفك مبسوطه ومرتاحه دايما وقلبي مفيهوش امنيه غير انك تكوني مبشوطه وتحققي كل اللي نفسك فيه</p>
+            <p>يمكن اكون م عارف اعبر عن اللي جوايا كل يوم بس انا عملت الرساله دي عشان تكرن ذكري جميله بينا وللابد و بإذن الله لما هنفتكرها هنكون جمب بعض بنفتكر الذكريات و احنا بشرب الايس كوفي وفي الشتاء وبنسمع افلام مع بعض 🥹♥️</p>
+            <p>عارفه ينوري انا م عاوز يوم وخلاص انا عاوز اقضي عمري كله معاكي بتمني كل بكرا تكوني فيه وكل جاي تكوني انتي بطلته بتمني اننا نكون ناجحين ف حياتنا و دايما مع بعض وكل فرحه اعيشنا تكوني اول من اشاركها انتي كوني وحياتي وعمري وعيوني اللي بشوف بيها ورفيقه دربي وعمري اللي هكمل معاها مشوار حياتي بإذن الله</p>
+            <p>بحبك حب اكبر من اي كلام واعمق من اي وصف مستحيلل يتوصف بمجرد شات او كلام ع مواقع هتعرفيه بالافعال وهتخسي بيه انتي كنتي اول حب ليا و مازلتي حبي الوحيد اللي مهما حصل بينا مش هيقل حبي ليكي ولو ذره واحده في النهايه عاوز اقولك اني عاوزك دايما مبسوطه ومتتضغطيش نفسك يا عمري يا عيوني انتي يا بنوتة قلبي عاوزك تكوني دايما بخسر وكما قالت الشاعرة نورريي<br>
+            <strong>كُوني بخير.. 💗🫀 🥹</strong></p>
+            <div class="signature">مع تحيات حبيبك "زوزتكك 💗🥹"</div>
+        </div>
+        <div class="photo-section">
+            <div class="photo-frame">
+                <img id="display-photo" src="photo.jpg" alt="ذكرياتنا الجميلة" onerror="this.style.display='none'; document.getElementById('upload-label').style.display='inline-block';">
+            </div>
+            <label id="upload-label" class="upload-btn" style="display:none;">
+                اضغط هنا لاختيار صورتك من الجهاز 📷
+                <input type="file" accept="image/*" style="display:none;" onchange="loadManualPhoto(event)">
+            </label>
+        </div>
+    </div>
+
+    <script>
+        function openHeart() {
+            const heartScreen = document.getElementById('heart-screen');
+            const contentScreen = document.getElementById('content-screen');
+            heartScreen.style.opacity = '0';
+            heartScreen.style.transform = 'scale(1.5)';
+            setTimeout(() => {
+                heartScreen.style.display = 'none';
+                contentScreen.style.display = 'block';
+                setTimeout(() => contentScreen.classList.add('visible'), 50);
+                startParticles();
+            }, 700);
+        }
+        function startParticles() {
+            const emojis = ['❤', '💗', '🫀', '✨'];
+            setInterval(() => {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.fontSize = (Math.random() * 16 + 14) + 'px';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                document.body.appendChild(particle);
+                setTimeout(() => particle.remove(), 8000);
+            }, 350);
+        }
+        function loadManualPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const img = document.getElementById('display-photo');
+            img.src = URL.createObjectURL(file);
+            img.style.display = 'block';
+            document.getElementById('upload-label').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
